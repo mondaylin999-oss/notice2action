@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+frontend/.next/
+frontend/out/
+backend/.venv/
+backend/venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Runtime data
+uploads/
+backend/uploads/
+backend/tests/_uploads/
+*.db
+*.sqlite
+*.sqlite3
+backend/notice2action.db
+
+# Build artifacts
+dist/
+build/
+coverage/
+htmlcov/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Test / cache
+.cache/
+frontend/coverage/
+backend/.coverage

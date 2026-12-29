@@ -1,0 +1,53 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: notice2action-db
+    environment:
+      POSTGRES_USER: notice2action
+      POSTGRES_PASSWORD: notice2action
+      POSTGRES_DB: notice2action
+    ports:
+      - "5432:5432"
+    volumes:
+      - notice2action_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notice2action -d notice2action"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: notice2action-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://notice2action:notice2action@db:5432/notice2action
+      UPLOAD_DIR: /app/uploads
+      FRONTEND_URL: http://localhost:3000
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - notice2action_uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: notice2action-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  notice2action_pg:
+  notice2action_uploads:

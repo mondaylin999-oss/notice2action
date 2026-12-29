@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>notice2action</title>
+<script>
+(function () {
+  var BASE = "/notice2action";
+  var routes = ["documents"];
+  var p = location.pathname;
+  var i = p.indexOf(BASE + "/");
+  var rest = (i >= 0 ? p.slice(i + BASE.length + 1) : p.replace(/^\//, "")).replace(/\/$/, "");
+  var parts = rest.split("/");
+  var prefix = i >= 0 ? p.slice(0, i) : "";
+  if (parts.length === 2 && routes.indexOf(parts[0]) >= 0 && parts[1] && parts[1] !== "demo") {
+    fetch(prefix + BASE + "/" + parts[0] + "/demo/index.html").then(function (r) { return r.text(); }).then(function (html) {
+      document.open(); document.write(html); document.close();
+    });
+    return;
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.body.innerHTML = '<main style="font:16px system-ui;padding:40px"><h1>404</h1><p>This page could not be found.</p><p><a href="' + prefix + BASE + '/">Back to notice2action</a></p></main>';
+  });
+})();
+</script></head><body></body></html>
