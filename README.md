@@ -243,4 +243,12 @@ Known limits of the static demo: the first load downloads about 45 MB of runtime
 
 The export uses the base path /notice2action, which matches https://mondaylin999-oss.github.io/notice2action/. Set Pages to deploy from the main branch and the /docs folder. The original docs/architecture.md and docs/screenshots/ are kept.
 
+Rebuild the static demo after frontend UI changes:
+
+```bash
+cd frontend
+npm install
+npm run build:pages
+```
+
 The Next.js and FastAPI source at the repository root is unchanged and still runs locally as described above.

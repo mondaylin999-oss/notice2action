@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 import type { ActionItem } from "@/types";
 
@@ -35,10 +36,7 @@ export default function ActionsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-semibold">Action Center</h1>
-          <p className="mt-2 text-[var(--muted)]">Complete, edit, filter, and add tasks generated from your documents.</p>
-        </div>
+        <PageHeader title="Action Center" lead="Complete, edit, filter, and add tasks generated from your documents." />
         <div className="flex flex-wrap gap-3">
           <select className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">All statuses</option>
@@ -54,7 +52,7 @@ export default function ActionsPage() {
             <option value="low">Low</option>
           </select>
         </div>
-        <form onSubmit={(event) => void addTask(event)} className="card flex gap-2 p-4">
+        <form onSubmit={(event) => void addTask(event)} className="card flex flex-col gap-2 p-4 sm:flex-row">
           <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Add a custom task" />
           <button className="btn btn-primary">Add</button>
         </form>
@@ -95,8 +93,10 @@ export default function ActionsPage() {
                     <div>
                       <div className="font-medium">{action.title}</div>
                       <div className="text-sm text-[var(--muted)]">{action.description}</div>
-                      <div className="text-xs text-[var(--muted)]">
-                        {action.priority} · {action.status} · page {action.source_page || "n/a"}
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <span className="chip">{action.priority}</span>
+                        <span className="chip">{action.status}</span>
+                        <span className="text-xs text-[var(--muted)]">page {action.source_page || "n/a"}</span>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2">

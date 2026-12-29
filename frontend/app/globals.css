@@ -1,23 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b1220;
-  --bg-elevated: #121a2b;
-  --bg-card: #172033;
-  --border: rgba(148, 163, 184, 0.16);
-  --text: #e8eefc;
-  --muted: #93a0bb;
-  --accent: #8b7cff;
-  --accent-2: #5aa7ff;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #fb7185;
+  --bg: #f3eee4;
+  --bg-elevated: #fffaf2;
+  --bg-card: #fffdf8;
+  --bg-ink: #1b2421;
+  --bg-ink-soft: #24302c;
+  --border: rgba(48, 42, 34, 0.12);
+  --border-strong: rgba(48, 42, 34, 0.2);
+  --text: #1d1914;
+  --muted: #6d645a;
+  --accent: #c45c26;
+  --accent-2: #0f6e6b;
+  --accent-soft: rgba(196, 92, 38, 0.12);
+  --teal-soft: rgba(15, 110, 107, 0.12);
+  --success: #1f7a4d;
+  --warning: #9a4d0f;
+  --danger: #b42318;
+  --shadow: 0 18px 40px rgba(48, 36, 22, 0.08);
+  --radius: 1.15rem;
 }
 
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 * {
@@ -29,10 +37,14 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-sans), "Noto Sans Myanmar", sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(196, 92, 38, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(15, 110, 107, 0.08), transparent 24%);
 }
 
 a {
@@ -40,48 +52,229 @@ a {
   text-decoration: none;
 }
 
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 1.1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display), var(--font-sans), "Noto Sans Myanmar", serif;
+  letter-spacing: -0.03em;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.85rem;
-  padding: 0.7rem 1rem;
-  font-weight: 600;
-  transition: 160ms ease;
+@layer components {
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.72rem 1.15rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: 160ms ease;
+    cursor: pointer;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fffaf4;
+    box-shadow: 0 10px 20px rgba(196, 92, 38, 0.22);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #ad4e1d;
+  }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+  }
+
+  .input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--text);
+    padding: 0.78rem 0.95rem;
+  }
+
+  .input:focus {
+    outline: 2px solid rgba(15, 110, 107, 0.35);
+    border-color: var(--accent-2);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .page-title {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .page-lead {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    max-width: 42rem;
+  }
+
+  .inner-panel {
+    background: rgba(27, 36, 33, 0.035);
+    border: 1px solid var(--border);
+    border-radius: 0.95rem;
+  }
+
+  .link-accent {
+    color: var(--accent-2);
+    font-weight: 650;
+  }
+
+  .link-accent:hover {
+    color: var(--accent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+    background: var(--teal-soft);
+    color: var(--accent-2);
+  }
+
+  .stat-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--accent);
+  }
+
+  .banner-demo {
+    border: 1px solid rgba(15, 110, 107, 0.22);
+    background: linear-gradient(90deg, rgba(15, 110, 107, 0.1), rgba(196, 92, 38, 0.08));
+    color: #184743;
+    border-radius: 1rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  .text-danger {
+    color: var(--danger);
+  }
+
+  .text-success {
+    color: var(--success);
+  }
+
+  .text-warning {
+    color: var(--warning);
+  }
+
+  .auth-shell {
+    min-height: 100vh;
+    display: grid;
+  }
+
+  .auth-panel {
+    display: none;
+    background: var(--bg-ink);
+    color: #f6f0e6;
+    padding: 3rem;
+  }
+
+  .workspace-shell {
+    min-height: 100vh;
+  }
+
+  .workspace-sidebar {
+    background: var(--bg-ink);
+    color: #f4efe6;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.94rem;
+    color: rgba(244, 239, 230, 0.72);
+  }
+
+  .nav-link:hover,
+  .nav-link-active {
+    background: rgba(244, 239, 230, 0.08);
+    color: #fffaf2;
+  }
+
+  .nav-link-active {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.85rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    padding: 0.55rem;
+    color: var(--text);
+  }
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, #7c6cff, #4f8dff);
-  color: white;
+@media (min-width: 960px) {
+  .auth-shell {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .auth-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 }
 
-.btn-primary:hover {
-  filter: brightness(1.06);
-}
+@media (max-width: 720px) {
+  .page-actions {
+    width: 100%;
+  }
 
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.input {
-  width: 100%;
-  border-radius: 0.85rem;
-  border: 1px solid var(--border);
-  background: #0f1728;
-  color: var(--text);
-  padding: 0.75rem 0.9rem;
-}
-
-.muted {
-  color: var(--muted);
+  .page-actions .btn {
+    flex: 1;
+  }
 }

@@ -43,24 +43,24 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
-      <form onSubmit={(event) => void save(event)} className="card max-w-2xl space-y-4 p-6">
-        <h1 className="text-3xl font-semibold">Settings</h1>
+      <form onSubmit={(event) => void save(event)} className="card max-w-2xl space-y-4 p-6 md:p-8">
+        <h1 className="page-title">Settings</h1>
         <p className="text-sm text-[var(--muted)]">
           Profile details are used for eligibility analysis. Missing fields stay marked as insufficient information.
         </p>
-        <label className="block text-sm">Full name</label>
+        <label className="block text-sm font-medium">Full name</label>
         <input className="input" value={fullName} onChange={(e) => setFullName(e.target.value)} />
-        <label className="block text-sm">Timezone</label>
+        <label className="block text-sm font-medium">Timezone</label>
         <input className="input" value={timezone} onChange={(e) => setTimezone(e.target.value)} />
-        <label className="block text-sm">Education level</label>
+        <label className="block text-sm font-medium">Education level</label>
         <input className="input" value={profile.education_level || ""} onChange={(e) => setProfile({ ...profile, education_level: e.target.value })} />
-        <label className="block text-sm">Academic year</label>
+        <label className="block text-sm font-medium">Academic year</label>
         <input className="input" value={profile.academic_year || ""} onChange={(e) => setProfile({ ...profile, academic_year: e.target.value })} />
-        <label className="block text-sm">Field of study</label>
+        <label className="block text-sm font-medium">Field of study</label>
         <input className="input" value={profile.field_of_study || ""} onChange={(e) => setProfile({ ...profile, field_of_study: e.target.value })} />
-        <label className="block text-sm">Country</label>
+        <label className="block text-sm font-medium">Country</label>
         <input className="input" value={profile.country || ""} onChange={(e) => setProfile({ ...profile, country: e.target.value })} />
-        <label className="block text-sm">GPA</label>
+        <label className="block text-sm font-medium">GPA</label>
         <input
           className="input"
           type="number"
@@ -68,8 +68,8 @@ export default function SettingsPage() {
           value={profile.gpa ?? ""}
           onChange={(e) => setProfile({ ...profile, gpa: e.target.value ? Number(e.target.value) : null })}
         />
-        {message && <p className="text-sm text-emerald-300">{message}</p>}
-        {error && <p className="text-sm text-rose-300">{error}</p>}
+        {message && <p className="text-sm text-success">{message}</p>}
+        {error && <p className="text-sm text-danger">{error}</p>}
         <button className="btn btn-primary">Save settings</button>
       </form>
     </AppShell>

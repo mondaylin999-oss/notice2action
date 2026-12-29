@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import type { DeadlineItem } from "@/types";
@@ -30,13 +31,11 @@ export default function DeadlinesPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-semibold">Deadlines</h1>
-          <p className="mt-2 text-[var(--muted)]">
-            Dates are shown in your timezone ({user?.timezone || "Asia/Yangon"}). Ambiguous dates stay unconfirmed.
-          </p>
-        </div>
-        <div className="flex gap-2">
+        <PageHeader
+          title="Deadlines"
+          lead={`Dates are shown in your timezone (${user?.timezone || "Asia/Yangon"}). Ambiguous dates stay unconfirmed.`}
+        />
+        <div className="flex flex-wrap gap-2">
           {(["list", "timeline", "calendar"] as const).map((item) => (
             <button key={item} className={`btn ${view === item ? "btn-primary" : "btn-secondary"}`} onClick={() => setView(item)}>
               {item}
@@ -59,11 +58,11 @@ export default function DeadlinesPage() {
         ) : (
           <div className="space-y-3">
             {items.map((item) => (
-              <div key={item.id} className={`card p-4 ${item.is_urgent ? "border-amber-300/40" : ""}`}>
+              <div key={item.id} className={`card p-4 ${item.is_urgent ? "border-[rgba(154,77,15,0.4)]" : ""}`}>
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div>
                     <div className="font-medium">{item.title}</div>
-                    <div className="text-sm text-[var(--muted)]">
+                    <div className="mt-1 text-sm text-[var(--muted)]">
                       {item.document_title || "Manual"} · page {item.source_page || "n/a"} · {item.status}
                       {item.is_ambiguous ? " · Ambiguous date, not confirmed" : ""}
                       {item.countdown_days !== null && item.countdown_days !== undefined
@@ -73,7 +72,7 @@ export default function DeadlinesPage() {
                   </div>
                   <input
                     type="date"
-                    className="input w-auto"
+                    className="input w-full shrink-0 md:w-44"
                     value={item.deadline_date ? item.deadline_date.slice(0, 10) : ""}
                     onChange={async (event) => {
                       await api(`/api/deadlines/${item.id}`, {

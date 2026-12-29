@@ -16,7 +16,7 @@ export function DemoBanner() {
   }, []);
 
   return (
-    <div className="rounded-2xl border border-violet-400/20 bg-violet-500/10 px-4 py-3 text-sm text-violet-100">
+    <div className="banner-demo">
       {demo ? t(language, "demoBanner") : t(language, "liveBanner")}
     </div>
   );
