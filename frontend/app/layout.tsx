@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { Noto_Sans, Noto_Sans_Myanmar } from "next/font/google";
+import { AuthProvider } from "@/hooks/useAuth";
+import "./globals.css";
+
+const sans = Noto_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const myanmar = Noto_Sans_Myanmar({
+  subsets: ["myanmar"],
+  weight: ["400", "600", "700"],
+  variable: "--font-myanmar",
+});
+
+export const metadata: Metadata = {
+  title: "NOTICE2ACTION",
+  description: "Turn complicated documents into clear actions.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className={`${sans.variable} ${myanmar.variable} antialiased`}>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
+    </html>
+  );
+}
