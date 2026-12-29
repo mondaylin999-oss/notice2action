@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Noto_Sans, Noto_Sans_Myanmar } from "next/font/google";
+import { Fraunces, Noto_Sans_Myanmar, Source_Sans_3 } from "next/font/google";
 import { AuthProvider } from "@/hooks/useAuth";
 import "./globals.css";
 
-const sans = Noto_Sans({
+const sans = Source_Sans_3({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
 });
 
 const myanmar = Noto_Sans_Myanmar({
@@ -22,7 +27,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} ${myanmar.variable} antialiased`}>
+      <body className={`${sans.variable} ${display.variable} ${myanmar.variable} antialiased`}>
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

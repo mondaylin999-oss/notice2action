@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DemoBanner } from "@/components/DemoBanner";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 import type { DashboardData } from "@/types";
 
@@ -21,16 +22,13 @@ export default function OverviewPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-semibold">Overview</h1>
-          <p className="mt-2 text-[var(--muted)]">Live workspace metrics from your documents and actions.</p>
-        </div>
+        <PageHeader title="Overview" lead="Live workspace metrics from your documents and actions." />
         <DemoBanner />
-        {error && <p className="text-rose-300">{error}</p>}
+        {error && <p className="text-danger">{error}</p>}
         {!data && !error && <p className="text-[var(--muted)]">Loading dashboard...</p>}
         {data && (
           <>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
               {[
                 ["Total documents", data.totals.documents],
                 ["Analyzed", data.totals.analyzed],
@@ -38,7 +36,7 @@ export default function OverviewPage() {
                 ["Completed actions", data.totals.completed_actions],
                 ["Upcoming deadlines", data.totals.upcoming_deadlines],
               ].map(([label, value]) => (
-                <div key={String(label)} className="card p-5">
+                <div key={String(label)} className="card stat-card p-5 pl-6">
                   <div className="text-sm text-[var(--muted)]">{label}</div>
                   <div className="mt-3 text-3xl font-semibold">{value}</div>
                 </div>
@@ -48,14 +46,14 @@ export default function OverviewPage() {
               <section className="card p-5">
                 <div className="mb-4 flex items-center justify-between">
                   <h2 className="text-lg font-semibold">Recent documents</h2>
-                  <Link href="/documents" className="text-sm text-violet-300">View all</Link>
+                  <Link href="/documents" className="link-accent text-sm">View all</Link>
                 </div>
                 {data.recent_documents.length === 0 ? (
                   <EmptyState title="No documents yet" body="Upload a notice or import a sample document to begin." />
                 ) : (
                   <div className="space-y-3">
                     {data.recent_documents.map((item) => (
-                      <Link key={item.id} href={`/documents/${item.id}`} className="block rounded-xl bg-white/4 p-3">
+                      <Link key={item.id} href={`/documents/${item.id}`} className="inner-panel block p-3">
                         <div className="font-medium">{item.title}</div>
                         <div className="mt-1 text-xs text-[var(--muted)]">
                           {item.category} · {item.processing_status} · {item.action_count} actions
@@ -72,7 +70,7 @@ export default function OverviewPage() {
                     <p className="text-sm text-[var(--muted)]">No confirmed upcoming deadlines.</p>
                   )}
                   {data.upcoming_deadlines.map((item) => (
-                    <div key={item.id} className="rounded-xl bg-white/4 p-3">
+                    <div key={item.id} className="inner-panel p-3">
                       <div className="font-medium">{item.title}</div>
                       <div className="mt-1 text-xs text-[var(--muted)]">
                         {item.document_title} · {new Date(item.deadline_date).toLocaleDateString()}
@@ -89,9 +87,9 @@ export default function OverviewPage() {
                 <p className="mt-3 text-sm text-[var(--muted)]">
                   {data.action_progress.completed} completed · {data.action_progress.pending} pending
                 </p>
-                <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/8">
+                <div className="mt-4 h-3 overflow-hidden rounded-full bg-[rgba(27,36,33,0.08)]">
                   <div
-                    className="h-full bg-gradient-to-r from-violet-500 to-blue-400"
+                    className="h-full bg-[var(--accent-2)]"
                     style={{
                       width: `${
                         data.action_progress.completed + data.action_progress.pending === 0
@@ -109,7 +107,7 @@ export default function OverviewPage() {
                 <div className="mt-4 space-y-3">
                   {data.activity.length === 0 && <p className="text-sm text-[var(--muted)]">No activity yet.</p>}
                   {data.activity.map((item) => (
-                    <div key={item.id} className="border-l border-violet-400/40 pl-3">
+                    <div key={item.id} className="border-l-2 border-[var(--accent)] pl-3">
                       <div className="text-sm">{item.message}</div>
                       <div className="text-xs text-[var(--muted)]">{new Date(item.created_at).toLocaleString()}</div>
                     </div>

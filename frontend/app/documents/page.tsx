@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 import type { DocumentItem } from "@/types";
 
@@ -29,27 +30,28 @@ export default function DocumentsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-semibold">My Documents</h1>
-            <p className="mt-2 text-[var(--muted)]">Uploaded notices and their analysis status.</p>
-          </div>
-          <Link href="/documents/upload" className="btn btn-primary">Upload</Link>
-        </div>
-        {error && <p className="text-rose-300">{error}</p>}
+        <PageHeader
+          title="My Documents"
+          lead="Uploaded notices and their analysis status."
+          actions={<Link href="/documents/upload" className="btn btn-primary">Upload</Link>}
+        />
+        {error && <p className="text-danger">{error}</p>}
         {documents.length === 0 ? (
           <EmptyState title="No documents" body="Upload a PDF, DOCX, PNG, or JPG to start analysis." />
         ) : (
           <div className="grid gap-4">
             {documents.map((item) => (
-              <div key={item.id} className="card flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between">
+              <div key={item.id} className="card flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
                 <div>
                   <Link href={`/documents/${item.id}`} className="text-lg font-semibold">{item.title}</Link>
-                  <div className="mt-1 text-sm text-[var(--muted)]">
-                    {item.category} · {item.processing_status} · {item.action_count} actions · {item.analysis_mode} mode
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <span className="chip">{item.category}</span>
+                    <span className="chip">{item.processing_status}</span>
+                    <span className="chip">{item.analysis_mode} mode</span>
                   </div>
+                  <div className="mt-2 text-sm text-[var(--muted)]">{item.action_count} actions</div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Link href={`/documents/${item.id}`} className="btn btn-secondary">Open</Link>
                   <button className="btn btn-secondary" onClick={() => void remove(item.id)}>Delete</button>
                 </div>

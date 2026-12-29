@@ -55,111 +55,107 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const unread = notifications.filter((item) => !item.is_read).length;
 
+  const nav = (onNavigate?: () => void) => (
+    <nav className="mt-8 space-y-1">
+      {links.map((link) => {
+        const Icon = link.icon;
+        const active = pathname.startsWith(link.href);
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={onNavigate}
+            className={`nav-link ${active ? "nav-link-active" : ""}`}
+          >
+            <Icon size={18} />
+            {t(language, link.key)}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(124,108,255,0.12),_transparent_32%),var(--bg)]">
-      <div className="mx-auto flex min-h-screen max-w-[1440px]">
-        <aside className="hidden w-72 shrink-0 border-r border-white/5 p-6 lg:block">
-          <Logo />
-          <nav className="mt-8 space-y-1">
-            {links.map((link) => {
-              const Icon = link.icon;
-              const active = pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
-                    active ? "bg-white/8 text-white" : "text-[var(--muted)] hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  <Icon size={18} />
-                  {t(language, link.key)}
-                </Link>
-              );
-            })}
-          </nav>
+    <div className="workspace-shell lg:pl-72">
+        <aside className="workspace-sidebar fixed inset-y-0 left-0 z-30 hidden w-72 overflow-y-auto p-6 pb-32 lg:block">
+          <Logo inverted />
+          {nav()}
           <Link href="/documents/upload" className="btn btn-primary mt-8 w-full">
             <Upload size={16} />
             {t(language, "upload")}
           </Link>
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center justify-between border-b border-white/5 px-4 py-4 lg:px-8">
-            <div className="flex items-center gap-3">
-              <button className="rounded-xl border border-white/10 p-2 lg:hidden" onClick={() => setOpen(true)}>
-                <Menu size={18} />
-              </button>
-              <div>
-                <div className="text-sm text-[var(--muted)]">Welcome back</div>
-                <div className="font-semibold">{user.full_name}</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <select
-                className="input w-auto py-2"
-                value={language}
-                onChange={(event) => void setLanguage(event.target.value as "en" | "my")}
-              >
-                <option value="en">English</option>
-                <option value="my">မြန်မာ</option>
-              </select>
-              <div className="relative">
-                <button className="rounded-xl border border-white/10 p-2" onClick={() => setShowNotes((value) => !value)}>
-                  <Bell size={18} />
-                  {unread > 0 && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-violet-400" />}
+        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[rgba(243,238,228,0.88)] px-4 py-4 backdrop-blur md:px-8">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <button className="icon-btn lg:hidden" onClick={() => setOpen(true)} aria-label="Open navigation">
+                  <Menu size={18} />
                 </button>
-                {showNotes && (
-                  <div className="card absolute right-0 z-20 mt-2 w-80 p-3">
-                    {notifications.length === 0 && <p className="text-sm text-[var(--muted)]">No notifications yet.</p>}
-                    {notifications.map((item) => (
-                      <button
-                        key={item.id}
-                        className="mb-2 w-full rounded-xl bg-white/4 p-3 text-left"
-                        onClick={() => {
-                          void api(`/api/notifications/${item.id}/read`, { method: "POST" });
-                          setNotifications((current) =>
-                            current.map((note) => (note.id === item.id ? { ...note, is_read: true } : note)),
-                          );
-                        }}
-                      >
-                        <div className="text-sm font-medium">{item.title}</div>
-                        <div className="text-xs text-[var(--muted)]">{item.body}</div>
-                      </button>
-                    ))}
-                  </div>
-                )}
+                <div className="hidden min-w-0 sm:block">
+                  <div className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Welcome back</div>
+                  <div className="truncate font-semibold">{user.full_name}</div>
+                </div>
               </div>
-              <button className="btn btn-secondary" onClick={logout}>
-                Sign out
-              </button>
+              <div className="flex shrink-0 items-center gap-2 md:gap-3">
+                <select
+                  className="input w-auto min-w-[7.4rem] py-2"
+                  value={language}
+                  onChange={(event) => void setLanguage(event.target.value as "en" | "my")}
+                >
+                  <option value="en">English</option>
+                  <option value="my">မြန်မာ</option>
+                </select>
+                <div className="relative">
+                  <button className="icon-btn" onClick={() => setShowNotes((value) => !value)} aria-label="Notifications">
+                    <Bell size={18} />
+                    {unread > 0 && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />}
+                  </button>
+                  {showNotes && (
+                    <div className="card absolute right-0 z-20 mt-2 w-[min(20rem,calc(100vw-2rem))] p-3">
+                      {notifications.length === 0 && <p className="text-sm text-[var(--muted)]">No notifications yet.</p>}
+                      {notifications.map((item) => (
+                        <button
+                          key={item.id}
+                          className="inner-panel mb-2 w-full p-3 text-left"
+                          onClick={() => {
+                            void api(`/api/notifications/${item.id}/read`, { method: "POST" });
+                            setNotifications((current) =>
+                              current.map((note) => (note.id === item.id ? { ...note, is_read: true } : note)),
+                            );
+                          }}
+                        >
+                          <div className="text-sm font-medium">{item.title}</div>
+                          <div className="text-xs text-[var(--muted)]">{item.body}</div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button className="btn btn-secondary px-3 py-2 text-sm" onClick={logout}>
+                  Sign out
+                </button>
+              </div>
             </div>
           </header>
-          <main className="flex-1 px-4 py-6 lg:px-8">{children}</main>
+          <main className="flex-1 px-4 py-6 pb-28 md:px-8 md:py-8 md:pb-32">{children}</main>
         </div>
-      </div>
 
       {open && (
-        <div className="fixed inset-0 z-30 bg-black/50 lg:hidden">
-          <div className="h-full w-72 bg-[var(--bg-elevated)] p-6">
+        <div className="fixed inset-0 z-30 bg-[rgba(27,36,33,0.46)] lg:hidden">
+          <div className="workspace-sidebar h-full w-[min(18rem,86vw)] p-6">
             <div className="mb-6 flex items-center justify-between">
-              <Logo compact />
-              <button onClick={() => setOpen(false)}>
+              <Logo compact inverted />
+              <button className="text-[#f4efe6]" onClick={() => setOpen(false)} aria-label="Close navigation">
                 <X size={18} />
               </button>
             </div>
-            <nav className="space-y-1">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-2 text-sm text-[var(--muted)] hover:bg-white/5 hover:text-white"
-                >
-                  {t(language, link.key)}
-                </Link>
-              ))}
-            </nav>
+            {nav(() => setOpen(false))}
+            <Link href="/documents/upload" className="btn btn-primary mt-8 w-full" onClick={() => setOpen(false)}>
+              <Upload size={16} />
+              {t(language, "upload")}
+            </Link>
           </div>
         </div>
       )}

@@ -180,7 +180,7 @@
     if (document.getElementById("static-demo-banner") || !document.body) return;
     var bar = document.createElement("div");
     bar.id = "static-demo-banner";
-    bar.setAttribute("style", "position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#0f766e;color:#fff;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap");
+    bar.setAttribute("style", "position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1b2421;color:#f4efe6;font:13px/1.35 Source Sans 3,system-ui,sans-serif;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap");
     var span = document.createElement("span");
     span.id = "static-demo-banner-text";
     span.textContent = bannerText();
@@ -188,7 +188,7 @@
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = "Reset demo";
-    b.setAttribute("style", "background:#fff;color:#0f766e;border:0;border-radius:6px;padding:2px 8px;font:inherit;cursor:pointer");
+    b.setAttribute("style", "background:#c45c26;color:#fffaf4;border:0;border-radius:999px;padding:3px 10px;font:inherit;cursor:pointer");
     b.onclick = function () {
       try {
         CONFIG.tokenKeys.forEach(function (k) { localStorage.removeItem(k); });
@@ -198,7 +198,14 @@
     };
     bar.appendChild(b);
     document.body.appendChild(bar);
-    document.body.style.paddingBottom = "48px";
+    var syncPad = function () {
+      document.body.style.paddingBottom = Math.max(bar.getBoundingClientRect().height + 24, 96) + "px";
+    };
+    syncPad();
+    window.addEventListener("resize", syncPad);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncPad).observe(bar);
+    setTimeout(syncPad, 50);
+    setTimeout(syncPad, 400);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addBanner); else addBanner();
 

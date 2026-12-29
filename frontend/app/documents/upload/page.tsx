@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DemoBanner } from "@/components/DemoBanner";
+import { PageHeader } from "@/components/PageHeader";
 import { UploadDropzone } from "@/components/UploadDropzone";
 import { api } from "@/lib/api";
 import type { DocumentItem } from "@/types";
@@ -79,18 +80,15 @@ export default function UploadPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-semibold">Upload documents</h1>
-          <p className="mt-2 text-[var(--muted)]">Processing states come from the backend pipeline, not a fake timer.</p>
-        </div>
+        <PageHeader title="Upload documents" lead="Processing states come from the backend pipeline, not a fake timer." />
         <DemoBanner />
         <UploadDropzone onFiles={(files) => void upload(files)} />
         {progress > 0 && (
-          <div className="h-2 overflow-hidden rounded-full bg-white/8">
-            <div className="h-full bg-violet-400" style={{ width: `${progress}%` }} />
+          <div className="h-2 overflow-hidden rounded-full bg-[rgba(27,36,33,0.08)]">
+            <div className="h-full bg-[var(--accent)]" style={{ width: `${progress}%` }} />
           </div>
         )}
-        {error && <p className="text-rose-300">{error}</p>}
+        {error && <p className="text-danger">{error}</p>}
         <section className="card p-5">
           <h2 className="text-lg font-semibold">Sample documents</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">Use these to explore demo analysis without preparing a file.</p>
@@ -109,9 +107,9 @@ export default function UploadPage() {
         </section>
         {documents.map((document) => (
           <section key={document.id} className="card p-5">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-semibold">{document.original_filename}</h2>
-              <span className="text-sm text-[var(--muted)]">{document.processing_status}</span>
+              <span className="chip">{document.processing_status}</span>
             </div>
             <ol className="mt-4 grid gap-2 md:grid-cols-2">
               {PIPELINE.map((step) => {
@@ -119,13 +117,13 @@ export default function UploadPage() {
                 const stepIndex = PIPELINE.indexOf(step);
                 const done = document.processing_status === "completed" || (currentIndex >= 0 && stepIndex <= currentIndex);
                 return (
-                  <li key={step} className={`rounded-xl px-3 py-2 text-sm ${done ? "bg-violet-500/15" : "bg-white/4"}`}>
+                  <li key={step} className={`rounded-xl px-3 py-2 text-sm ${done ? "bg-[var(--teal-soft)] text-[var(--accent-2)]" : "inner-panel"}`}>
                     {step.replaceAll("_", " ")}
                   </li>
                 );
               })}
             </ol>
-            {document.processing_error && <p className="mt-3 text-sm text-rose-300">{document.processing_error}</p>}
+            {document.processing_error && <p className="mt-3 text-sm text-danger">{document.processing_error}</p>}
             {document.processing_status === "completed" && (
               <button className="btn btn-primary mt-4" onClick={() => router.push(`/documents/${document.id}`)}>
                 Open analysis
